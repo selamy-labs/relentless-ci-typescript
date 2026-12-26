@@ -19,7 +19,11 @@ recorded upstream URL identifies an immutable commit. Maintainers must verify th
 upstream data when renewing the review or changing dates; the local schema alone
 does not prove an edited date came from upstream. Protected changes to this
 snapshot pass through the required pull-request and `Relentless CI gate`
-protections; no approving review is currently required.
+protections. While GitHub branch protection currently enforces zero approving
+reviews (updating live settings waits for Patrick), merges still follow the
+repository merge rule in [AGENTS.md](../AGENTS.md): full independent review, a
+green required check on the exact commit, no approval by the author's identity,
+and Patrick only for keys, spending, settings, and production.
 
 | Node.js | End of life | Full analysis | Installed behavior    |
 | ------- | ----------- | ------------- | --------------------- |

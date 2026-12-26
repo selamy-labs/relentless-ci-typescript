@@ -26,8 +26,12 @@ vulnerability inventory.
 Scanner arguments live in `quality/security-commands.json`. This is protected
 policy data, alongside rules, tool versions, suppressions and check definitions.
 It changes through the same required pull-request and `Relentless CI gate`
-protections as a workflow change; no approving review is currently required.
-Moving arguments to JSON does not authorize weakening them.
+protections as a workflow change. While GitHub branch protection currently
+enforces zero approving reviews (updating live settings waits for Patrick),
+merges still follow the repository merge rule in [AGENTS.md](../AGENTS.md):
+full independent review, a green required check on the exact commit, no approval
+by the author's identity, and Patrick only for keys, spending, settings, and
+production. Moving arguments to JSON does not authorize weakening them.
 
 Before scanning, all four `.quality-results` security reports are removed. New
 missing, malformed or invalid-UTF8 output fails. Gitleaks checks the working

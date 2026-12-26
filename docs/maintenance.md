@@ -8,7 +8,11 @@ Every update pull request must run the same complete verifier, including full
 mutation, vulnerability scanning and dependency policy checks. An update cannot
 approve its own license, install script, analyzer suppression or policy change.
 Those changes merge through the required pull-request and `Relentless CI gate`
-protections; no approving review is currently required.
+protections. While GitHub branch protection currently enforces zero approving
+reviews (updating live settings waits for Patrick), merges still follow the
+repository merge rule in [AGENTS.md](../AGENTS.md): full independent review, a
+green required check on the exact commit, no approval by the author's identity,
+and Patrick only for keys, spending, settings, and production.
 Dependency age alone is advisory; every known vulnerability still fails the scan.
 
 GitHub Actions remain pinned to commit hashes with release comments. Dependabot
