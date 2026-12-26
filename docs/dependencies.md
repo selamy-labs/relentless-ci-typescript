@@ -34,8 +34,12 @@ version and artifact hash are recorded in the policy. Changed or new script
 declarations fail. This review does not execute the script: `.npmrc` and the
 full installation command disable dependency scripts. Source changes to the
 policy, registry configuration or bootstrap need the same explicit rationale
-in a pull request as other quality policy; no approving review is currently
-required.
+in a pull request as other quality policy. While GitHub branch protection
+currently enforces zero approving reviews (pending Patrick's live settings
+update), merges still follow the repository merge rule in
+[AGENTS.md](../AGENTS.md): full independent review, a green required check on
+the exact commit, no approval by the author's identity, and Patrick only for
+keys, spending, settings, and production.
 
 On success, the bootstrap replaces `.quality-results/component-inventory.json`
 with every locked package path, version, declared license, URL, hash and
