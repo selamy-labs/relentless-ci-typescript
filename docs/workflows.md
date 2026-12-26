@@ -43,10 +43,15 @@ analysis receipts are retained for seven days. Daily runs repeat the same checks
 against main to detect newly disclosed dependency vulnerabilities.
 
 Native local probes establish scanner behavior and aggregate-state rejection.
-The source template's protected `main` requires pull requests, the aggregate
-`Relentless CI gate` from the GitHub Actions App with strict and up-to-date
-settings, conversation resolution and administrator enforcement. The required
-approving review count is zero, so no code-owner or last-push approval is
-required to merge. The `CODEOWNERS` file assigns the whole repository,
-including `.github`, to the two current administrators. A generated repository
-must configure and verify its own protection settings.
+The source template's GitHub branch protection on `main` currently requires
+pull requests, the aggregate `Relentless CI gate` from the GitHub Actions App
+with strict and up-to-date settings, conversation resolution and administrator
+enforcement. GitHub's configured approving review count is currently zero
+(updating live branch-protection settings waits for Patrick), so GitHub alone
+does not yet enforce code-owner or last-push approval. By repository policy in
+[AGENTS.md](../AGENTS.md), every merge still requires a full independent
+review, a green required check on the exact commit, no approval by the author's
+identity, and Patrick only for keys, spending, settings, and production. The
+`CODEOWNERS` file assigns the whole repository, including `.github`, to the two
+current administrators. A generated repository must configure and verify its
+own protection settings.

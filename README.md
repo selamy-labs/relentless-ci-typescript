@@ -4,12 +4,13 @@ A framework-neutral starting point for a small typed library and JSON CLI, with
 strict quality checks that also test their executable verifiers.
 
 The checked-in gates run locally and in the declared GitHub Actions matrix.
-The protected source `main` currently requires pull requests, the strict,
-up-to-date `Relentless CI gate`, conversation resolution and administrator
-enforcement, with zero required approving reviews. Each generated repository
-must separately configure its own protected-branch checks before treating those
-results as enforced. See individual gate documents for precise scope and
-limitations.
+GitHub branch protection on source `main` currently requires pull requests, the
+strict, up-to-date `Relentless CI gate`, conversation resolution and
+administrator enforcement, with zero required approving reviews while live
+branch-protection updates wait for Patrick. Repository merges still follow the
+merge rule in [AGENTS.md](AGENTS.md). Each generated repository must separately
+configure its own protected-branch checks before treating those results as
+enforced. See individual gate documents for precise scope and limitations.
 
 ## Run the full local verifier
 
@@ -87,9 +88,13 @@ library with your own application.
 Fix the underlying defect and rerun the full command. Do not shrink source
 scope, lower thresholds, add broad suppressions, ignore unsuccessful mutants or
 substitute a faster profile for required verification. Changes to policy need
-explicit rationale in the pull request, and no approving review is currently
-required. Generated repositories must configure and verify their own branch
-protection.
+explicit rationale in the pull request. Although GitHub branch protection
+currently enforces zero approving reviews (updating live settings waits for
+Patrick), all merges must still follow the repository merge rule in
+[AGENTS.md](AGENTS.md): a full independent review, a green required check on
+the exact commit, no approval by the author's identity, and Patrick only for
+keys, spending, settings, and production. Generated repositories must configure
+and verify their own branch protection.
 
 ## Adapt the starting point
 

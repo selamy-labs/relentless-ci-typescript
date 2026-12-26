@@ -10,7 +10,10 @@
 - Test behavior and negative gate cases. Maintain native report/inventory
   checks.
 - Do not weaken policies or add suppressions without explicit rationale.
-  Branch protection currently requires zero approving reviews.
+  Merges require a full independent review, a green required check on the exact
+  commit, no approval by the author's identity, and Patrick only for keys,
+  spending, settings, and production. Updating live branch-protection settings
+  waits for Patrick.
 - Never execute untrusted PR code with privileged credentials or repository
   secrets. Use isolated hosted runners with explicit least permissions.
 - Consult `docs/` for analyzer semantics, remediation and current limitations.
